@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>当归药材性状鉴定 — 中药学教学课件</title>
+  <meta name="description" content="面向中药学教学的轻量级 Web 课件：围绕当归一味药材，完成学习、观察、练习、考核。">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js",
+      "three/addons/": "./vendor/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- 顶部教学声明 -->
+  <div class="teaching-notice">
+    本内容仅用于中药学教学练习，不作为临床诊断或用药依据。药材标准以《中华人民共和国药典》为准。
+  </div>
+
+  <!-- 导航栏 -->
+  <nav class="main-nav" id="mainNav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#hero">当归 · 性状鉴定</a>
+      <button class="nav-toggle" id="navToggle" aria-label="切换导航">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#intro">认识当归</a></li>
+        <li><a href="#features">性状观察</a></li>
+        <li><a href="#viewer">3D 观察</a></li>
+        <li><a href="#video">视频讲解</a></li>
+        <li><a href="#practice">练习</a></li>
+        <li><a href="#quiz">考核</a></li>
+        <li><a href="#sources">资料来源</a></li>
+      </ul>
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-subtitle">中药学 · 药材性状鉴定</p>
+      <h1>当归</h1>
+      <p class="hero-desc">今天认识一味常见中药材，重点学会 6 个观察点：<br>形状、大小、色泽、表面、质地、断面。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#intro">开始学习</a>
+        <a class="btn btn-secondary" href="#viewer">3D 观察</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>向下滚动</span>
+      <span class="hero-scroll-arrow">↓</span>
+    </div>
+  </section>
+
+  <!-- 认识当归 -->
+  <section class="section section-light" id="intro">
+    <div class="container">
+      <div class="section-title">
+        <span class="section-number">壹</span>
+        <h2>认识当归</h2>
+        <p>Angelicae Sinensis Radix</p>
+      </div>
+
+      <div class="intro-grid">
+        <div class="intro-card">
+          <h3>来源</h3>
+          <p>当归为伞形科植物当归 <em>Angelica sinensis</em> (Oliv.) Diels 的干燥根。</p>
+          <p class="hint">药材以主根粗长、油润、外皮色黄棕、断面黄白色、气味浓郁者为佳。</p>
+        </div>
+        <div class="intro-card">
+          <h3>产地</h3>
+          <p>主产于甘肃岷县、宕昌、渭源等地，云南、四川、湖北等省亦产。</p>
+          <p class="hint">道地产区习惯称"岷归"。</p>
+        </div>
+        <div class="intro-card">
+          <h3>采收加工</h3>
+          <p>秋末采挖，除去须根及泥沙，待水分稍蒸发后捆成小把，上棚，以烟火慢慢熏干。</p>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <strong>学习提醒</strong>
+        <p>药材鉴定需要结合实物观察和老师指导。本课件中的图片、3D 模型仅用于辅助学习，不能替代药典、教材和实验课。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 性状观察 -->
+  <section class="section section-paper" id="features">
+    <div class="container">
+      <div class="section-title">
+        <span class="section-number">贰</span>
+        <h2>性状观察</h2>
+        <p>6 个观察点</p>
+      </div>
+
+      <!-- SVG 流程线 -->
+      <svg class="feature-line" viewBox="0 0 1000 200" preserveAspectRatio="none">
+        <path d="M50,100 Q200,20 350,100 T650,100 T950,100" fill="none" stroke="#C8BAA5" stroke-width="2" stroke-dasharray="8,6"/>
+      </svg>
+
+      <div class="feature-cards">
+        <!-- 形状 -->
+        <article class="feature-card" data-feature="shape">
+          <div class="feature-image">
+            <img src="assets/images/danggui-whole-01.jpg" alt="当归整体形态">
+            <span class="feature-label">壹 · 形状</span>
+          </div>
+          <div class="feature-text">
+            <h3>主根 + 支根</h3>
+            <p>当归略呈圆柱形，下部有支根 3～5 条或更多，长 15～25 cm。</p>
+            <p class="feature-tip">观察时先看整体，不是一根笔直的棍子，而是主根连带若干支根。</p>
+          </div>
+        </article>
+
+        <!-- 大小 -->
+        <article class="feature-card" data-feature="size">
+          <div class="feature-image">
+            <img src="assets/images/danggui-size-01.jpg" alt="当归大小">
+            <span class="feature-label">贰 · 大小</span>
+          </div>
+          <div class="feature-text">
+            <h3>长度与粗细</h3>
+            <p>表面黄棕色至棕褐色，具纵皱纹和横长皮孔样突起。</p>
+            <p class="feature-tip">注意图片中的标尺，药材鉴定要善于借助标尺建立尺度感。</p>
+          </div>
+        </article>
+
+        <!-- 色泽 -->
+        <article class="feature-card" data-feature="color">
+          <div class="feature-image">
+            <img src="assets/images/danggui-whole-02.jpg" alt="当归色泽">
+            <span class="feature-label">叁 · 色泽</span>
+          </div>
+          <div class="feature-text">
+            <h3>表面色泽</h3>
+            <p>表面黄棕色至棕褐色，不同加工和存放时间会使颜色略有深浅变化。</p>
+            <p class="feature-tip">只看颜色不能确定是不是当归，要结合形状、纹理、断面综合判断。</p>
+          </div>
+        </article>
+
+        <!-- 表面 -->
+        <article class="feature-card" data-feature="surface">
+          <div class="feature-image">
+            <img src="assets/images/danggui-surface-01.jpg" alt="当归表面">
+            <span class="feature-label">肆 · 表面</span>
+          </div>
+          <div class="feature-text">
+            <h3>纵皱纹与皮孔样突起</h3>
+            <p>表面具有纵皱纹及横长皮孔样突起，根头（归头）有明显密集的环纹。</p>
+            <p class="feature-tip">这些纹理是鉴别时的重要线索，建议用放大镜或高清图仔细观察。</p>
+          </div>
+        </article>
+
+        <!-- 质地 -->
+        <article class="feature-card" data-feature="texture">
+          <div class="feature-image">
+            <img src="assets/images/danggui-whole-01.jpg" alt="当归质地">
+            <span class="feature-label">伍 · 质地</span>
+          </div>
+          <div class="feature-text">
+            <h3>柔韧，断面油润</h3>
+            <p>质柔韧，断面黄白色或淡黄棕色，皮部厚，有裂隙及多数棕色点状分泌腔。</p>
+            <p class="feature-tip">质地描述需要结合实物手感，图片只能给出参考。</p>
+          </div>
+        </article>
+
+        <!-- 断面 -->
+        <article class="feature-card" data-feature="section">
+          <div class="feature-image">
+            <img src="assets/images/danggui-section-01.jpg" alt="当归断面">
+            <span class="feature-label">陆 · 断面</span>
+          </div>
+          <div class="feature-text">
+            <h3>皮部厚，木部色淡</h3>
+            <p>断面黄白色或淡黄棕色，皮部厚，有裂隙及多数棕色点状分泌腔；木部色较淡，形成层环黄棕色。</p>
+            <p class="feature-tip">"菊花心"是重要鉴别特征，注意皮部与木部的比例。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D 观察器 -->
+  <section class="section section-dark" id="viewer">
+    <div class="container">
+      <div class="section-title light">
+        <span class="section-number">叁</span>
+        <h2>3D 观察</h2>
+        <p>拖动旋转 · 点击热点 · 切换视角</p>
+      </div>
+
+      <div class="viewer-layout">
+        <div class="viewer-stage" id="viewerStage">
+          <div class="viewer-loading" id="viewerLoading">正在加载 3D 模型…</div>
+          <div class="viewer-placeholder" id="viewerPlaceholder">3D 模型加载区域</div>
+          <!-- 3D canvas 将由 three-viewer.js 注入 -->
+          <div class="viewer-help" id="viewerHelp">
+            <strong>操作说明</strong>
+            <ul>
+              <li><span>↻</span> 鼠标左键拖动：旋转模型</li>
+              <li><span>±</span> 鼠标滚轮：放大 / 缩小</li>
+              <li><span>⊙</span> 点击红点或标签：查看性状说明</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="viewer-controls">
+          <div class="control-group">
+            <h4>观察点</h4>
+            <div class="hotspot-buttons" id="hotspotButtons">
+              <button data-hotspot="root-head">归头</button>
+              <button data-hotspot="main-root">主根</button>
+              <button data-hotspot="lateral-root">支根</button>
+              <button data-hotspot="bark">皮部</button>
+              <button data-hotspot="section">断面</button>
+              <button data-hotspot="fibrous-root">须根</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <h4>视角</h4>
+            <div class="view-buttons">
+              <button data-view="front">正面</button>
+              <button data-view="side">侧面</button>
+              <button data-view="top">俯视</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <h4>显示</h4>
+            <label class="toggle">
+              <input type="checkbox" id="hotspotToggle">
+              <span>引线标注</span>
+            </label>
+          </div>
+          <div class="viewer-info" id="viewerInfo">
+            <p>点击观察点按钮可查看对应性状说明，开启"引线标注"显示模型上的标注。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 视频讲解 -->
+  <section class="section section-light" id="video">
+    <div class="container">
+      <div class="section-title">
+        <span class="section-number">肆</span>
+        <h2>视频讲解</h2>
+        <p>老师讲解当归性状鉴定要点</p>
+      </div>
+      <div class="video-player">
+        <iframe
+          src="https://player.bilibili.com/player.html?bvid=BV14e411K7nk&page=1&high_quality=1&danmaku=0&autoplay=0"
+          title="Bilibili 视频：当归药材性状鉴定讲解"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p class="video-source">
+        视频来源：Bilibili · <a href="https://www.bilibili.com/video/BV14e411K7nk/" target="_blank" rel="noopener">查看原视频</a>。
+        如有侵权或链接失效，请替换为老师提供的视频。
+      </p>
+    </div>
+  </section>
+
+  <!-- 练习 -->
+  <section class="section section-paper" id="practice">
+    <div class="container">
+      <div class="section-title">
+        <span class="section-number">伍</span>
+        <h2>练习</h2>
+        <p>学完知识点，做几道练习题巩固</p>
+      </div>
+      <div class="quiz-app" id="practiceApp" data-mode="practice"></div>
+    </div>
+  </section>
+
+  <!-- 考核 -->
+  <section class="section section-light" id="quiz">
+    <div class="container">
+      <div class="section-title">
+        <span class="section-number">陆</span>
+        <h2>考核</h2>
+        <p>10 道题以内，检查学习效果</p>
+      </div>
+      <div class="quiz-app" id="quizApp" data-mode="quiz"></div>
+      <p class="quiz-notice">题库为示例，已标注“待老师审核”，最终题目需经老师确认。</p>
+    </div>
+  </section>
+
+  <!-- 资料来源 -->
+  <section class="section section-sources" id="sources">
+    <div class="container">
+      <div class="section-title light">
+        <h2>资料来源</h2>
+      </div>
+      <div class="sources-grid">
+        <div class="source-card">
+          <h3>法定标准</h3>
+          <ul>
+            <li>《中华人民共和国药典》一部，当归相关条目。</li>
+            <li>2025 年版《中国药典》自 2025-10-01 起施行。</li>
+          </ul>
+        </div>
+        <div class="source-card">
+          <h3>教学参考</h3>
+          <ul>
+            <li>《中药鉴定学》相关章节。</li>
+            <li>学校自编实验指导书（待补充）。</li>
+          </ul>
+        </div>
+        <div class="source-card">
+          <h3>图片与模型</h3>
+          <ul>
+            <li>本地实物拍摄图片。</li>
+            <li>中药数字化标本馆参考图。</li>
+            <li>3D 模型由 AI 根据参考图生成，仅用于教学示意。</li>
+          </ul>
+        </div>
+        <div class="source-card">
+          <h3>审核与更新</h3>
+          <ul>
+            <li>审核老师：待填写</li>
+            <li>题库状态：待老师审核</li>
+            <li>更新时间：2026-07-04</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <strong>重要声明</strong>
+        <p>本课件所有内容仅用于中药学教学练习，不作为临床诊断或用药依据。药材鉴定以《中华人民共和国药典》和任课老师判断为准。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="main-footer">
+    <div class="container">
+      <p>当归药材性状鉴定 · 教学课件</p>
+      <p class="hint">仅用于教学练习，不构成医疗建议。</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/quiz.js"></script>
+  <script type="module" src="js/three-viewer.js"></script>
+</body>
+</html>
