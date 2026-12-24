@@ -74,7 +74,7 @@
   });
 
   // 为标题、卡片、来源卡片添加淡入
-  document.querySelectorAll('.section-title, .intro-card, .feature-card, .source-card, .video-placeholder, .quiz-app').forEach(el => {
+  document.querySelectorAll('.section-title, .intro-card, .feature-card, .source-card, .spec-card, .warn-card, .observe-steps, .slice-box, .video-placeholder, .quiz-app').forEach(el => {
     el.classList.add('fade-in');
     fadeObserver.observe(el);
   });

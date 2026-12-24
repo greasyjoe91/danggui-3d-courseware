@@ -39,12 +39,25 @@
       },
       {
         type: 'match',
-        question: '把左边的部位名称拖到右边对应的描述上。',
+        question: '把左边的部位名称对应到右边的描述。可拖拽，也可先点名称再点描述。',
         pairs: [
           { key: '归头', value: '根头部，有明显环纹' },
-          { key: '主根', value: '圆柱形，主体部分' },
-          { key: '支根', value: '从主根分出的侧根' }
+          { key: '归身', value: '主根部分，表面凹凸不平' },
+          { key: '归尾', value: '支根部分，上粗下细，多扭曲' }
         ]
+      },
+      {
+        type: 'single-choice',
+        question: '当归全长一般是多少？',
+        options: ['5～8 cm', '15～25 cm', '40～50 cm', '没有固定范围'],
+        answer: 1,
+        explanation: '药典记载当归长 15～25 cm。观察大小时要结合标尺。'
+      },
+      {
+        type: 'true-false',
+        question: '判断：柴性大、干枯无油或断面呈绿褐色的样品，仍可按正常当归性状认定。',
+        answer: false,
+        explanation: '药典指出，柴性大、干枯无油或断面呈绿褐色者不可供药用。'
       }
     ]
   };
@@ -62,9 +75,9 @@
       {
         type: 'single-choice',
         question: '当归表面常见的颜色是？',
-        options: ['鲜绿色', '黄棕色至棕褐色', '紫黑色', '纯白色'],
+        options: ['鲜绿色', '浅棕色至棕褐色', '紫黑色', '纯白色'],
         answer: 1,
-        explanation: '当归表面黄棕色至棕褐色。'
+        explanation: '2025 年版药典记载：当归表面浅棕色至棕褐色。'
       },
       {
         type: 'single-choice',
@@ -95,6 +108,33 @@
         options: ['形状', '大小', '产地', '质地'],
         answer: 2,
         explanation: '6 个观察点是形状、大小、色泽、表面、质地、断面。产地属于来源信息。'
+      },
+      {
+        type: 'single-choice',
+        question: '当归表面颜色的药典描述是？',
+        options: ['浅棕色至棕褐色', '鲜绿色', '纯白色', '紫黑色'],
+        answer: 0,
+        explanation: '2025 年版药典记载：表面浅棕色至棕褐色。'
+      },
+      {
+        type: 'single-choice',
+        question: '归尾的典型特征是？',
+        options: ['上端圆钝并有环纹', '上粗下细，多扭曲', '直径通常大于 4 cm', '表面光滑无皱纹'],
+        answer: 1,
+        explanation: '支根（归尾）直径 0.3～1 cm，上粗下细，多扭曲，有少数须根痕。'
+      },
+      {
+        type: 'true-false',
+        question: '判断：拿到一段当归支根时，仍必须看到完整的归头环纹，否则就不是当归。',
+        answer: false,
+        explanation: '要先确认样品是全归、归头还是归尾。归尾规格本身就是支根，不能用全归的整体形态去套。'
+      },
+      {
+        type: 'single-choice',
+        question: '当归应如何贮藏？',
+        options: ['放在潮湿角落即可', '置阴凉干燥处，防潮，防蛀', '必须冷冻结冰', '可以露天暴晒保存'],
+        answer: 1,
+        explanation: '药典贮藏要求：置阴凉干燥处，防潮，防蛀。'
       }
     ]
   };
@@ -107,6 +147,7 @@
       this.answers = [];
       this.submitted = false;
       this.matches = {};
+      this.pickedKey = null;
       this.init();
     }
 
@@ -193,7 +234,7 @@
         <div class="quiz-match" id="matchArea">
           <div class="match-source">
             ${keys.map((p, i) => `
-              <div class="match-item" draggable="true" data-key="${p.key}">${p.key}</div>
+              <div class="match-item" draggable="true" data-key="${p.key}" tabindex="0">${p.key}</div>
             `).join('')}
           </div>
           <div class="match-target">
@@ -237,6 +278,16 @@
       const sources = this.container.querySelectorAll('.match-source .match-item');
       const targets = this.container.querySelectorAll('.match-target .match-item');
 
+      const dropKey = (target, key) => {
+        if (!key) return;
+        target.textContent = `${key} → ${target.dataset.value}`;
+        target.dataset.dropped = key;
+        target.classList.add('dropped');
+        this.matches[target.dataset.value] = key;
+        this.pickedKey = null;
+        sources.forEach(src => src.classList.remove('picked'));
+      };
+
       sources.forEach(src => {
         src.addEventListener('dragstart', e => {
           e.dataTransfer.setData('text/plain', src.dataset.key);
@@ -245,17 +296,20 @@
         src.addEventListener('dragend', () => {
           src.style.opacity = '1';
         });
+        src.addEventListener('click', () => {
+          this.pickedKey = src.dataset.key;
+          sources.forEach(item => item.classList.toggle('picked', item === src));
+        });
       });
 
       targets.forEach(target => {
         target.addEventListener('dragover', e => e.preventDefault());
         target.addEventListener('drop', e => {
           e.preventDefault();
-          const key = e.dataTransfer.getData('text/plain');
-          target.textContent = `${key} → ${target.dataset.value}`;
-          target.dataset.dropped = key;
-          target.classList.add('dropped');
-          this.matches[target.dataset.value] = key;
+          dropKey(target, e.dataTransfer.getData('text/plain'));
+        });
+        target.addEventListener('click', () => {
+          if (this.pickedKey) dropKey(target, this.pickedKey);
         });
       });
     }
@@ -331,6 +385,8 @@
     next() {
       this.currentIndex++;
       this.submitted = false;
+      this.matches = {};
+      this.pickedKey = null;
       if (this.currentIndex < this.data.questions.length) {
         this.renderQuestion();
       } else {
@@ -355,7 +411,7 @@
           <strong>错题回顾：</strong>
           ${wrongAnswers.map((a, i) => `
             <div class="quiz-result-item">
-              <span>${a.question.question}</span>
+              <span>${a.question.question}<br><small>${a.question.explanation || ''}</small></span>
               <span style="color: var(--color-accent);">错</span>
             </div>
           `).join('')}
@@ -368,9 +424,17 @@
           <div class="quiz-result-label">${level}</div>
           <p>答对 ${correct} / ${total} 题</p>
           ${mistakes}
-          <button class="btn btn-primary" onclick="location.reload()">重新答题</button>
+          <button class="btn btn-primary" type="button" id="quizRetryBtn">重新答题</button>
         </div>
       `;
+      this.container.querySelector('#quizRetryBtn')?.addEventListener('click', () => {
+        this.currentIndex = 0;
+        this.answers = [];
+        this.submitted = false;
+        this.matches = {};
+        this.pickedKey = null;
+        this.renderQuestion();
+      });
     }
   }
 
